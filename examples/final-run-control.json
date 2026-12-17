@@ -1,0 +1,106 @@
+{
+ "wishes": {
+  "B1937": {
+   "min_size": 2
+  },
+  "B1953": {
+   "min_floor": 1,
+   "max_floor": 4
+  },
+  "B1965": {
+   "max_floor": 2,
+   "min_size": 2
+  },
+  "B1968": {
+   "min_floor": 3
+  }
+ },
+ "hold": 22,
+ "replies": {
+  "M102": {
+   "topics": [
+    "refund"
+   ],
+   "escalate": true,
+   "repair": false,
+   "text": "Hello, I have passed your request about money to the manager, who is the only person who can decide on it and will contact you."
+  },
+  "M103": {
+   "topics": [
+    "lost_property"
+   ],
+   "escalate": false,
+   "repair": false,
+   "text": "Hello, Thank you for telling us. We will check with lost property and the team, and contact you if we find your item."
+  },
+  "M104": {
+   "topics": [
+    "noise"
+   ],
+   "escalate": false,
+   "repair": false,
+   "text": "Hello, Sorry about the noise. We will speak to the people responsible and ask them to be quiet."
+  },
+  "M105": {
+   "topics": [
+    "question"
+   ],
+   "escalate": false,
+   "repair": false,
+   "text": "Hello, thank you, we are glad you would like to stay longer. Reception will check whether Friday is available and let you know."
+  },
+  "M106": {
+   "topics": [
+    "room_problem"
+   ],
+   "escalate": false,
+   "repair": true,
+   "text": "Namaste, darwaze ke lock ki pareshani ke liye humein khed hai. Hum repair person ko aapke kamre mein jald se jald bhej rahe hain."
+  },
+  "M107": {
+   "topics": [
+    "safety",
+    "room_problem"
+   ],
+   "escalate": true,
+   "repair": true,
+   "text": "Hello, your safety comes first. Please do not touch the light or its switch, keep away from the water, and wait outside the room. Staff and the manager have been alerted, and our repair person is being sent to you. In an emergency, call the emergency services."
+  },
+  "M108": {
+   "topics": [
+    "refund"
+   ],
+   "escalate": true,
+   "repair": false,
+   "text": "Hello, we are sorry about the trouble you have had. Questions about the bill are decided by the manager. I have passed your message on, and the manager will contact you."
+  },
+  "M109": {
+   "topics": [
+    "safety"
+   ],
+   "escalate": true,
+   "repair": false,
+   "text": "Hello, we are very sorry your wife is hurt. Please help her rest with the ankle raised and avoid walking on it. The manager has been alerted to come to your room and to have the wet stairs made safe. If the pain is severe or gets worse, please call the emergency services straight away."
+  }
+ },
+ "no_clean": [
+  101,
+  201,
+  301,
+  401
+ ],
+ "blocked": [
+  {
+   "rooms": [
+    101,
+    201,
+    301,
+    401
+   ],
+   "floors": [],
+   "from": "14:00",
+   "to": "23:59",
+   "due": "17:01"
+  }
+ ]
+}

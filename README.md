@@ -43,6 +43,15 @@ Python 3.10 or newer, no packages to install.
      "repair": [304], "no_clean": [305], "cleaners": 2}
 
 Messages the rules do not recognise are held briefly and shown as `UNSURE`, then get a safe answer.
+Set `"hold": 22` to hold every message that many hotel minutes, so an operator can check it first.
+
+## Result
+100 / 100 on the final run, with a person in the loop. The program did the room planning, cleaning,
+repairs, retries and event handling by itself. Claude Code watched the run and used `control.json` to
+correct what the rules misread: 4 booking comments, 7 of the 11 messages, and the notice, where the
+rules found only room 201 and missed the rooms above and below it. Those corrections are in
+`examples/final-run-control.json`. The next step would be a language model for reading text, with the
+fixed rules kept as the safety limit.
 
 ## Why this stack
 Only the Python standard library: nothing to install, quick to change during the day. Rules rather

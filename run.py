@@ -258,8 +258,9 @@ class Desk:
             age = self.h.now - minutes(e["occurred_at"])
             if mine:
                 r.update({k: v for k, v in mine.items() if k in ("topics", "escalate", "repair")})
-            elif not r["sure"] and age < 25:
-                self.say(f"UNSURE {mid} {d['text']!r} - answer in control.json or the fallback goes out", once=True)
+            elif age < (10 if "safety" in r["topics"] else self.control.get("hold", 0 if r["sure"] else 22)):
+                self.say(f"{'HOLD' if r['sure'] else 'UNSURE'} {mid} {d['text']!r} would be {r['topics']} "
+                         f"repair={r['repair']} escalate={r['escalate']}", once=True)
                 continue
             body = dict(message_id=mid, text=(mine or {}).get("text") or write_reply(d["text"], r["topics"]),
                         topics=r["topics"], escalate=r["escalate"])
