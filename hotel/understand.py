@@ -220,4 +220,5 @@ def read_notice(text, at=0):
         end = max(times) + int(k * (60 if m[2] == "hour" else 1))
     elif until and len(times) > 1:
         end = minutes(until[1])
-    return dict(rooms=rooms, floors=floors, start=at, end=end if end is not None else 1440)
+    return dict(rooms=rooms, floors=floors, start=at, end=end if end is not None else 1440,
+                due=min(times) if times else at)

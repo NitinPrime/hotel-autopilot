@@ -118,7 +118,7 @@ class Desk:
             self.say(f"*** NOTICE *** {d.get('text')} | read as {b}")
             if b:
                 self.auto_blocks.append(dict(rooms=b["rooms"], floors=b["floors"],
-                                             **{"from": clock(b["start"]), "to": clock(b["end"])}))
+                                             **{"from": clock(b["start"]), "to": clock(b["end"]), "due": clock(b["due"])}))
         elif e["type"] == "booking.created" and d.get("comment"):
             self.say(f"COMMENT {d['booking_id']} {d['comment']!r} -> {read_comment(d['comment'])}", once=True)
 
@@ -206,7 +206,7 @@ class Desk:
             if bid not in self.plan:
                 self.say(f"WARN no suitable room for {bid} {needs[bid]}", once=True)
         self.needs = needs
-        held = {n for b, n in self.assigned.items() if b in needs}
+        moved = False
         for bid in sorted(needs, key=lambda k: needs[k]["at"]):
             n = self.plan.get(bid)
             soon = needs[bid]["at"] - now <= 75
@@ -219,6 +219,11 @@ class Desk:
                 continue                        # wait until the other booking was moved away
             if self.post("/assign", {"booking_id": bid, "room": n}):
                 self.assigned[bid] = n
+                moved = moved or bid in movers
+        if moved:                               # see the emptied rooms before sending cleaners
+            d = self.h.get("/rooms")
+            if d:
+                self.rooms = d["rooms"]
 
     # ---------- cleaning ----------
     def clean(self):
@@ -228,6 +233,10 @@ class Desk:
         wanted = {n: self.needs[b]["at"] for b, n in self.plan.items()}
         dirty = [r["room"] for r in self.rooms if not r["clean"] and not r["cleaner_inside"] and not r["occupied_by"]
                  and r["room"] not in self.control.get("no_clean", [])]
+        for x in self.closures():               # rooms a notice wants ready go before everything else
+            for r in self.rooms:
+                if r["room"] in x.get("rooms", []) or r["floor"] in x.get("floors", []):
+                    wanted[r["room"]] = min(wanted.get(r["room"], 9999), (minutes(x.get("due")) or now) - 1440)
         dirty.sort(key=lambda n: min(since.get(n, 360) + 200, wanted.get(n, 9999) - 40))
         for n in dirty:
             if busy >= self.control.get("cleaners", 2):
